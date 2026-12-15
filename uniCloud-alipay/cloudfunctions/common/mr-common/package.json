@@ -1,0 +1,7 @@
+{
+  "name": "mr-common",
+  "version": "1.0.0",
+  "description": "MedResearch AI 云函数公共模块：统一响应、服务端鉴权、异步任务状态机、统一 AI 模型客户端、零依赖真实统计引擎",
+  "main": "index.js",
+  "dependencies": {}
+}

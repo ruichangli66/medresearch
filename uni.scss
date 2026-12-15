@@ -1,0 +1,91 @@
+/**
+ * uni.scss —— 全局 SCSS 变量（uni-app 会自动注入到每个组件）
+ * MedResearch AI 设计令牌：柔和薄荷绿 / 青绿色 + 浅蓝 + 雾灰
+ * 注意：本文件只放变量与 mixin，不要写实际样式规则。
+ */
+
+/* 品牌主色 */
+$mr-primary: #2fb8a6;
+$mr-primary-dark: #1d9c8c;
+$mr-primary-darker: #147a6e;
+$mr-primary-light: #e3f5f1;
+$mr-primary-lighter: #f1faf8;
+
+/* 辅助色 */
+$mr-blue: #6fa8c9;
+$mr-blue-light: #e8f2f8;
+$mr-mist: #eef3f2;
+$mr-mist-deep: #e2eae8;
+
+/* 中性色 */
+$mr-bg: #f5faf8;
+$mr-card: #ffffff;
+$mr-text: #1e2d2a;
+$mr-text-2: #556763;
+$mr-text-3: #8fa09c;
+$mr-border: #e4eeeb;
+$mr-border-strong: #d2e0dc;
+
+/* 语义色 */
+$mr-success: #3fa97a;
+$mr-success-light: #e6f5ee;
+$mr-warning: #d9932b;
+$mr-warning-light: #fbf2e1;
+$mr-danger: #d96557;
+$mr-danger-light: #fbeae7;
+$mr-info: #4a90c2;
+$mr-info-light: #e9f2f9;
+
+/* 圆角 / 阴影 / 间距 */
+$mr-radius-sm: 8rpx;
+$mr-radius: 16rpx;
+$mr-radius-lg: 24rpx;
+$mr-radius-xl: 32rpx;
+$mr-shadow-card: 0 4rpx 24rpx rgba(30, 45, 42, 0.06);
+$mr-shadow-hover: 0 10rpx 36rpx rgba(29, 156, 140, 0.14);
+$mr-shadow-pop: 0 16rpx 48rpx rgba(30, 45, 42, 0.14);
+
+/* 字号 */
+$mr-font-xs: 22rpx;
+$mr-font-sm: 24rpx;
+$mr-font-base: 28rpx;
+$mr-font-md: 30rpx;
+$mr-font-lg: 34rpx;
+$mr-font-xl: 40rpx;
+$mr-font-xxl: 48rpx;
+
+/* 布局 */
+$mr-sidebar-width: 248px;
+$mr-topbar-height: 64px;
+$mr-content-max: 1280px;
+
+/* 动画 */
+$mr-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+$mr-duration: 0.25s;
+
+@mixin mr-card {
+	background: $mr-card;
+	border-radius: $mr-radius-lg;
+	box-shadow: $mr-shadow-card;
+	border: 1rpx solid rgba(228, 238, 235, 0.8);
+}
+
+@mixin mr-flex-center {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+@mixin mr-ellipsis {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+@mixin mr-ellipsis-2 {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}

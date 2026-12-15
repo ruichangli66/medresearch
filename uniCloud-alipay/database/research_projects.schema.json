@@ -1,0 +1,22 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "name"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": { "bsonType": "string", "description": "课题ID" },
+    "user_id": { "bsonType": "string", "description": "所属用户ID" },
+    "name": { "bsonType": "string", "description": "课题名称" },
+    "description": { "bsonType": "string", "description": "课题描述" },
+    "literature_ids": { "bsonType": "array", "items": { "bsonType": "string" }, "description": "关联文献" },
+    "dataset_ids": { "bsonType": "array", "items": { "bsonType": "string" }, "description": "关联数据集" },
+    "report_ids": { "bsonType": "array", "items": { "bsonType": "string" }, "description": "关联报告" },
+    "status": { "bsonType": "string", "description": "状态：active/archived", "defaultValue": "active" },
+    "created_at": { "bsonType": "long" },
+    "updated_at": { "bsonType": "long" }
+  }
+}

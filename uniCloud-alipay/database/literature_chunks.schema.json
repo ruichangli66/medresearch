@@ -1,0 +1,22 @@
+{
+  "bsonType": "object",
+  "required": ["literature_id", "user_id", "text"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": { "bsonType": "string", "description": "文本块ID" },
+    "literature_id": { "bsonType": "string", "description": "关联文献ID" },
+    "user_id": { "bsonType": "string", "description": "所属用户ID" },
+    "chunk_index": { "bsonType": "int", "description": "块序号" },
+    "section": { "bsonType": "string", "description": "所属章节（如 方法/结果）" },
+    "page": { "bsonType": "int", "description": "页码（溯源）" },
+    "text": { "bsonType": "string", "description": "块文本内容" },
+    "token_count": { "bsonType": "int", "description": "估算 token 数" },
+    "embedding": { "bsonType": "array", "description": "预留：向量嵌入（后续升级向量检索）", "items": { "bsonType": "double" } },
+    "created_at": { "bsonType": "long" }
+  }
+}

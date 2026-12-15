@@ -1,0 +1,38 @@
+{
+  "bsonType": "object",
+  "required": ["task_id", "user_id", "task_type", "status"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": { "bsonType": "string", "description": "文档ID" },
+    "task_id": { "bsonType": "string", "description": "业务任务ID（genId）" },
+    "user_id": { "bsonType": "string", "description": "所属用户ID" },
+    "task_type": {
+      "bsonType": "string",
+      "description": "literature_parse/pdf_extract/data_import/data_quality/statistics/joint_analysis/report_generate/ai_chat"
+    },
+    "biz_id": { "bsonType": "string", "description": "关联业务ID（文献/数据集/报告）" },
+    "title": { "bsonType": "string", "description": "任务标题" },
+    "status": {
+      "bsonType": "string",
+      "description": "pending/processing/completed/failed/cancelled",
+      "defaultValue": "pending"
+    },
+    "progress": { "bsonType": "int", "description": "0-100" },
+    "current_step": { "bsonType": "string", "description": "当前步骤文案" },
+    "error_message": { "bsonType": "string", "description": "失败原因" },
+    "payload": { "bsonType": "object", "description": "任务参数（方法、变量、文件ID等）" },
+    "result_id": { "bsonType": "string", "description": "产出结果ID（analysis_results/reports/literature）" },
+    "idempotency_key": { "bsonType": "string", "description": "幂等键，防止重复提交" },
+    "retry_count": { "bsonType": "int", "defaultValue": 0 },
+    "heartbeat_at": { "bsonType": "long", "description": "最近心跳时间戳（worker 据此判断僵死任务）" },
+    "worker_id": { "bsonType": "string", "description": "领取该任务的 worker 标识" },
+    "created_at": { "bsonType": "long" },
+    "updated_at": { "bsonType": "long" },
+    "finished_at": { "bsonType": "long", "description": "终态时间戳" }
+  }
+}

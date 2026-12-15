@@ -1,0 +1,29 @@
+{
+  "name": "medresearch-ai",
+  "version": "0.1.0",
+  "description": "MedResearch AI 医学文献与科研数据智能分析平台（uni-app Vue3 + uniCloud 阿里云 + Python 统计服务）",
+  "private": true,
+  "scripts": {
+    "dev:h5": "uni",
+    "dev:h5:cli": "node scripts/dev-h5.mjs",
+    "start": "node scripts/start-all.mjs",
+    "build:h5": "uni build",
+    "py:install": "cd python-service && pip install -r requirements.txt",
+    "py:start": "cd python-service && python -m uvicorn app.main:app --host 127.0.0.1 --port 8765"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "^3.0.0-5030920261208003",
+    "@dcloudio/uni-cli-shared": "^3.0.0-5030920261208003",
+    "@dcloudio/uni-components": "^3.0.0-5030920261208003",
+    "@dcloudio/uni-h5": "^3.0.0-5030920261208003",
+    "@dcloudio/vite-plugin-uni": "^3.0.0-5030920261208003",
+    "echarts": "^5.5.1",
+    "pinia": "^2.2.6",
+    "uview-plus": "^3.3.48",
+    "vite": "^5.2.8",
+    "vue": "^3.4.21"
+  },
+  "devDependencies": {
+    "sass": "^1.80.6"
+  }
+}

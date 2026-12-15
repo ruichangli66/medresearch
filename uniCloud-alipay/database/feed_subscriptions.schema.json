@@ -1,0 +1,22 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "keyword"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": { "bsonType": "string", "description": "订阅ID" },
+    "user_id": { "bsonType": "string", "description": "所属用户ID（资源隔离，仅本人云对象可读写）" },
+    "keyword": { "bsonType": "string", "description": "用户关注词（原始输入，如 脓毒症 / sepsis / SOFA）" },
+    "query": { "bsonType": "string", "description": "实际检索词（中文医学词自动翻译为英文以提升命中率）" },
+    "source": { "bsonType": "string", "description": "数据源：all=全部 / pubmed / arxiv", "defaultValue": "all" },
+    "enabled": { "bsonType": "bool", "description": "是否启用抓取", "defaultValue": true },
+    "last_fetch_at": { "bsonType": "long", "description": "最近一次抓取时间戳" },
+    "last_count": { "bsonType": "int", "description": "最近一次抓取该词命中并入库的条数" },
+    "created_at": { "bsonType": "long", "description": "创建时间戳" },
+    "updated_at": { "bsonType": "long", "description": "更新时间戳" }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "_comment": "MedResearch AI 桌面版云端地址配置。换 uniCloud 服务空间或前端托管域名时，只需修改下面的 publicUrl（保留末尾斜杠），保存后重启桌面版即可，无需重新打包安装。",
+  "publicUrl": "https://env-00jy77dhx63j-static.normal.cloudstatic.cn/medresearch/"
+}

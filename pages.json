@@ -1,0 +1,105 @@
+{
+	"easycom": {
+		"autoscan": true,
+		"custom": {
+			"^u--(.*)": "uview-plus/components/u-$1/u-$1.vue",
+			"^up-(.*)": "uview-plus/components/u-$1/u-$1.vue",
+			"^u-([^-].*)": "uview-plus/components/u-$1/u-$1.vue",
+			"^mr-(.*)": "@/components/mr-$1/mr-$1.vue"
+		}
+	},
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "工作台" }
+		},
+		{
+			"path": "pages/literature/list",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "文献库" }
+		},
+		{
+			"path": "pages/literature/upload",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "上传论文" }
+		},
+		{
+			"path": "pages/literature/detail",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "文献解析" }
+		},
+		{
+			"path": "pages/analysis/list",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "数据分析" }
+		},
+		{
+			"path": "pages/analysis/upload",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "上传科研数据" }
+		},
+		{
+			"path": "pages/analysis/quality",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "数据质量检查" }
+		},
+		{
+			"path": "pages/analysis/descriptive",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "描述性统计" }
+		},
+		{
+			"path": "pages/analysis/inferential",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "推断性统计" }
+		},
+		{
+			"path": "pages/analysis/charts",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "数据可视化" }
+		},
+		{
+			"path": "pages/analysis/patterns",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "数据规律洞察" }
+		},
+		{
+			"path": "pages/joint/index",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "文献数据联合分析" }
+		},
+		{
+			"path": "pages/knowledge/index",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "文献知识库" }
+		},
+		{
+			"path": "pages/knowledge/compare",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "多文献对比" }
+		},
+		{
+			"path": "pages/feed/index",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "科研前沿" }
+		},
+		{
+			"path": "pages/knowledge/trend",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "研究趋势分析" }
+		},
+		{
+			"path": "pages/assistant/chat",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "AI 科研助手" }
+		},
+		{
+			"path": "pages/report/index",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "科研报告" }
+		},
+		{
+			"path": "pages/task/index",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "任务中心" }
+		},
+		{
+			"path": "pages/profile/index",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "我的与设置" }
+		},
+		{
+			"path": "pages/login/index",
+			"style": { "navigationStyle": "custom", "navigationBarTitleText": "登录" }
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "MedResearch AI",
+		"navigationBarBackgroundColor": "#FFFFFF",
+		"backgroundColor": "#F5FAF8",
+		"backgroundTextStyle": "dark",
+		"enablePullDownRefresh": false
+	}
+}

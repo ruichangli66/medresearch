@@ -1,0 +1,33 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "title"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": { "bsonType": "string", "description": "报告ID" },
+    "user_id": { "bsonType": "string", "description": "所属用户ID" },
+    "title": { "bsonType": "string", "description": "报告标题" },
+    "type": { "bsonType": "string", "description": "literature/data_analysis/joint_analysis/research_proposal" },
+    "source_refs": {
+      "bsonType": "object",
+      "description": "来源引用",
+      "properties": {
+        "literatureId": { "bsonType": "string" },
+        "datasetId": { "bsonType": "string" },
+        "resultId": { "bsonType": "string" }
+      }
+    },
+    "content_markdown": { "bsonType": "string", "description": "Markdown 正文" },
+    "content_html": { "bsonType": "string", "description": "简易渲染 HTML" },
+    "file_id": { "bsonType": "string", "description": "导出文件云存储 fileID（.md/.docx）" },
+    "format": { "bsonType": "string", "description": "md/docx/pdf", "defaultValue": "md" },
+    "status": { "bsonType": "string", "description": "generating/completed/failed", "defaultValue": "completed" },
+    "model": { "bsonType": "string", "description": "生成模型" },
+    "created_at": { "bsonType": "long" },
+    "updated_at": { "bsonType": "long" }
+  }
+}

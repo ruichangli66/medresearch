@@ -1,0 +1,41 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "title"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": { "bsonType": "string", "description": "会话ID" },
+    "user_id": { "bsonType": "string", "description": "所属用户ID" },
+    "title": { "bsonType": "string", "description": "会话标题（取首条消息）" },
+    "messages": {
+      "bsonType": "array",
+      "description": "消息列表",
+      "items": {
+        "bsonType": "object",
+        "properties": {
+          "role": { "bsonType": "string", "description": "user/assistant/system" },
+          "content": { "bsonType": "string" },
+          "model": { "bsonType": "string" },
+          "usage": { "bsonType": "object" },
+          "created_at": { "bsonType": "long" }
+        }
+      }
+    },
+    "context": {
+      "bsonType": "object",
+      "description": "会话绑定的上下文",
+      "properties": {
+        "literatureIds": { "bsonType": "array", "items": { "bsonType": "string" } },
+        "datasetId": { "bsonType": "string" },
+        "resultId": { "bsonType": "string" }
+      }
+    },
+    "model": { "bsonType": "string", "description": "最近使用模型" },
+    "created_at": { "bsonType": "long" },
+    "updated_at": { "bsonType": "long" }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "method"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": { "bsonType": "string", "description": "结果ID" },
+    "user_id": { "bsonType": "string", "description": "所属用户ID" },
+    "task_id": { "bsonType": "string", "description": "来源任务ID" },
+    "dataset_id": { "bsonType": "string", "description": "关联数据集ID" },
+    "literature_id": { "bsonType": "string", "description": "联合分析时关联文献ID" },
+    "type": { "bsonType": "string", "description": "statistics/joint_analysis", "defaultValue": "statistics" },
+    "method": { "bsonType": "string", "description": "方法键：independent_t/paired_t/anova/chi_square/fisher/mannwhitney/wilcoxon/pearson/spearman/linear_logistic/cox/km/roc" },
+    "method_label": { "bsonType": "string", "description": "方法中文名" },
+    "variables": { "bsonType": "object", "description": "分析变量与分组定义" },
+    "sample_size": { "bsonType": "object", "description": "样本量（可含各组 n）" },
+    "statistic": { "bsonType": "double", "description": "检验统计量（t/F/χ²/U/Z/r/ρ 等）" },
+    "statistic_name": { "bsonType": "string", "description": "统计量名称" },
+    "p_value": { "bsonType": "double", "description": "P 值（真实计算，禁止 AI 生成）" },
+    "ci": { "bsonType": "object", "description": "95% 置信区间" },
+    "df": { "bsonType": "object", "description": "自由度" },
+    "effect_size": { "bsonType": "double", "description": "效应量（Cohen's d / r / OR / HR / Cramér's V 等）" },
+    "assumptions": { "bsonType": "object", "description": "前提检查结果（正态/方差齐性/期望频数等）" },
+    "interpretation": { "bsonType": "string", "description": "统计引擎生成的客观解读" },
+    "raw_result": { "bsonType": "object", "description": "完整原始计算结果（可复现）" },
+    "joint_result": { "bsonType": "object", "description": "联合分析结构化结果（匹配/适用性/建议/待确认）" },
+    "ai_explanation": { "bsonType": "string", "description": "AI 基于真实结果生成的解读" },
+    "ai_model": { "bsonType": "string", "description": "生成解读所用模型" },
+    "engine": { "bsonType": "string", "description": "计算引擎：python/node-mr-common", "defaultValue": "python" },
+    "created_at": { "bsonType": "long" },
+    "updated_at": { "bsonType": "long" }
+  }
+}

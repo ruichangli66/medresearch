@@ -1,0 +1,41 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "title"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": { "bsonType": "string", "description": "文献ID" },
+    "user_id": { "bsonType": "string", "description": "所属用户ID（资源隔离）" },
+    "title": { "bsonType": "string", "description": "论文标题" },
+    "authors": { "bsonType": "array", "description": "作者列表", "items": { "bsonType": "string" } },
+    "journal": { "bsonType": "string", "description": "期刊/会议" },
+    "year": { "bsonType": "int", "description": "发表年份" },
+    "doi": { "bsonType": "string", "description": "DOI" },
+    "abstract": { "bsonType": "string", "description": "摘要" },
+    "keywords": { "bsonType": "array", "items": { "bsonType": "string" }, "description": "关键词" },
+    "category": { "bsonType": "string", "description": "用户分类" },
+    "tags": { "bsonType": "array", "items": { "bsonType": "string" }, "description": "用户标签" },
+    "favorite": { "bsonType": "bool", "description": "是否收藏", "defaultValue": false },
+    "file_id": { "bsonType": "string", "description": "原始 PDF 云存储 fileID" },
+    "file_name": { "bsonType": "string", "description": "原始文件名" },
+    "file_size": { "bsonType": "long", "description": "文件大小（字节）" },
+    "file_hash": { "bsonType": "string", "description": "文件 sha256（去重）" },
+    "page_count": { "bsonType": "int", "description": "PDF 页数" },
+    "parse_status": {
+      "bsonType": "string",
+      "description": "解析状态：pending/processing/completed/failed",
+      "defaultValue": "pending"
+    },
+    "parse_progress": { "bsonType": "int", "description": "解析进度 0-100" },
+    "content_id": { "bsonType": "string", "description": "结构化解析结果 literature_content._id" },
+    "chunk_count": { "bsonType": "int", "description": "文本块数量（RAG）" },
+    "source": { "bsonType": "string", "description": "来源：upload/manual" },
+    "error_message": { "bsonType": "string", "description": "解析失败原因" },
+    "created_at": { "bsonType": "long", "description": "创建时间" },
+    "updated_at": { "bsonType": "long", "description": "更新时间" }
+  }
+}

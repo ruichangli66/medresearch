@@ -1,0 +1,76 @@
+{
+  "bsonType": "object",
+  "required": ["literature_id", "user_id"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": { "bsonType": "string", "description": "结构化内容ID" },
+    "literature_id": { "bsonType": "string", "description": "关联文献ID" },
+    "user_id": { "bsonType": "string", "description": "所属用户ID" },
+    "schema_version": { "bsonType": "string", "description": "解析结构版本", "defaultValue": "1.0" },
+    "basic": {
+      "bsonType": "object",
+      "description": "A 基础信息：标题/作者/期刊/年份/DOI/摘要/关键词"
+    },
+    "background": {
+      "bsonType": "object",
+      "description": "B 研究背景：研究问题、已知、缺口、假设、意义"
+    },
+    "methods": {
+      "bsonType": "object",
+      "description": "C 研究方法：研究类型/设计/对象/纳入排除/样本量/分组/数据来源/指标/统计方法/伦理",
+      "properties": {
+        "studyType": { "bsonType": "string" },
+        "design": { "bsonType": "string" },
+        "population": { "bsonType": "string" },
+        "inclusionCriteria": { "bsonType": "array", "items": { "bsonType": "string" } },
+        "exclusionCriteria": { "bsonType": "array", "items": { "bsonType": "string" } },
+        "sampleSize": { "bsonType": "string" },
+        "grouping": { "bsonType": "string" },
+        "dataSource": { "bsonType": "string" },
+        "indicators": { "bsonType": "array", "items": { "bsonType": "string" } },
+        "statisticalMethods": { "bsonType": "array", "items": { "bsonType": "string" } },
+        "methodSummary": { "bsonType": "string" },
+        "ethics": { "bsonType": "string" }
+      }
+    },
+    "data": {
+      "bsonType": "object",
+      "description": "D 实验数据：指标、分组、均值±标准差、率、原始表达、页码溯源",
+      "properties": {
+        "totalSampleSize": { "bsonType": "string" },
+        "primaryIndicators": { "bsonType": "array", "items": { "bsonType": "string" } },
+        "metrics": { "bsonType": "array", "items": { "bsonType": "object" } }
+      }
+    },
+    "stats": {
+      "bsonType": "array",
+      "description": "E 统计分析：方法/变量/统计量/P值/CI/为何使用/前提/页码",
+      "items": { "bsonType": "object" }
+    },
+    "results": {
+      "bsonType": "object",
+      "description": "F 研究结果：主要发现、次要发现、图表结论、结论"
+    },
+    "discussion": { "bsonType": "object", "description": "G 讨论：机制、与前人比较、创新点" },
+    "critique": {
+      "bsonType": "object",
+      "description": "H 批判性评价：作者自述局限、AI 识别局限、偏倚、可复现性、外推性",
+      "properties": {
+        "authorDisclosedLimitations": { "bsonType": "array", "items": { "bsonType": "string" } },
+        "aiPotentialLimitations": { "bsonType": "array", "items": { "bsonType": "string" } },
+        "biasRisks": { "bsonType": "array", "items": { "bsonType": "string" } },
+        "reproducibility": { "bsonType": "string" },
+        "generalizability": { "bsonType": "string" }
+      }
+    },
+    "inspiration": { "bsonType": "object", "description": "I 科研启发：可借鉴设计、可复用指标、可做课题、与用户数据结合点" },
+    "extraction_notes": { "bsonType": "array", "items": { "bsonType": "string" }, "description": "提取过程说明（截断/缺页/扫描件等）" },
+    "created_at": { "bsonType": "long" },
+    "updated_at": { "bsonType": "long" }
+  }
+}

@@ -1,0 +1,14 @@
+# MedResearch AI 本地统计服务依赖
+# 建议使用 Python 3.11（lifelines / statsmodels 兼容性最好）
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pandas==2.2.3
+numpy==1.26.4
+scipy==1.14.1
+statsmodels==0.14.4
+lifelines==0.29.0
+scikit-learn==1.6.0
+openpyxl==3.1.5
+xlrd==2.0.1
+python-dateutil==2.9.0.post0

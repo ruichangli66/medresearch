@@ -1,0 +1,12 @@
+{
+  "name": "dataset-co",
+  "dependencies": {
+    "mr-common": "file:../common/mr-common",
+    "xlsx": "^0.18.5"
+  },
+  "main": "index.obj.js",
+  "cloudfunction-config": {
+    "memorySize": 1024,
+    "timeout": 120
+  }
+}

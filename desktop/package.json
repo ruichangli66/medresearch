@@ -1,0 +1,69 @@
+{
+  "name": "medresearch-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MedResearch AI 医学科研智能分析平台 · Windows 桌面版（内置 Python 统计引擎）",
+  "main": "main.js",
+  "author": "MedResearch AI",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "cn.medresearch.ai",
+    "productName": "MedResearch AI",
+    "copyright": "Copyright © 2026 MedResearch AI",
+    "directories": {
+      "output": "dist-installer",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "config.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/python",
+        "to": "python",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "config.json",
+        "to": "config.json"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "MedResearchAI-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MedResearch AI 医学科研平台",
+      "deleteAppDataOnUninstall": false,
+      "language": "2052"
+    },
+    "compression": "maximum",
+    "asar": true
+  }
+}

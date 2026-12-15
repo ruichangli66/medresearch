@@ -1,0 +1,41 @@
+{
+  "bsonType": "object",
+  "required": ["username", "password_hash", "password_salt"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": { "bsonType": "string", "description": "用户ID" },
+    "username": { "bsonType": "string", "description": "登录账号（唯一）", "title": "账号" },
+    "email": { "bsonType": "string", "description": "邮箱（可选，兼容 uni-id）" },
+    "phone": { "bsonType": "string", "description": "手机号（可选，兼容 uni-id）" },
+    "password_hash": { "bsonType": "string", "description": "scrypt 密码哈希，绝不存明文" },
+    "password_salt": { "bsonType": "string", "description": "密码盐" },
+    "token_hash": { "bsonType": "string", "description": "当前登录 token 的 sha256" },
+    "token_expire": { "bsonType": "long", "description": "token 过期时间戳（毫秒）" },
+    "ai_api_key": { "bsonType": "string", "description": "该用户自己的 DeepSeek API Key（仅云函数服务端读写，前端不可读；多用户各自独立、费用各自承担）" },
+    "ai_api_key_updated_at": { "bsonType": "long", "description": "用户 AI Key 最近更新时间戳（毫秒）" },
+    "nickname": { "bsonType": "string", "description": "昵称" },
+    "avatar": { "bsonType": "string", "description": "头像云存储 fileID" },
+    "role": { "bsonType": "string", "description": "角色：user/admin", "defaultValue": "user" },
+    "status": { "bsonType": "string", "description": "状态：active/disabled", "defaultValue": "active" },
+    "school": { "bsonType": "string", "description": "学校（扩展资料）" },
+    "major": { "bsonType": "string", "description": "专业（扩展资料）" },
+    "grade": { "bsonType": "string", "description": "年级（扩展资料）" },
+    "research_direction": { "bsonType": "string", "description": "研究方向（扩展资料）" },
+    "settings": {
+      "bsonType": "object",
+      "description": "用户设置，如隐私脱敏、默认统计引擎",
+      "properties": {
+        "privacy": { "bsonType": "object", "properties": { "deidentify": { "bsonType": "bool" } } },
+        "defaultEngine": { "bsonType": "string", "description": "python / cloud" }
+      }
+    },
+    "last_login_at": { "bsonType": "long", "description": "最近登录时间" },
+    "created_at": { "bsonType": "long", "description": "创建时间" },
+    "updated_at": { "bsonType": "long", "description": "更新时间" }
+  }
+}

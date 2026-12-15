@@ -1,0 +1,11 @@
+{
+  "name": "analysis-co",
+  "dependencies": {
+    "mr-common": "file:../common/mr-common"
+  },
+  "main": "index.obj.js",
+  "cloudfunction-config": {
+    "memorySize": 512,
+    "timeout": 90
+  }
+}

@@ -1,0 +1,44 @@
+# ===== 依赖 =====
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# ===== Python 服务：运行时数据、日志、一次性诊断脚本 =====
+python-service/data/
+python-service/diag_*.py
+*.log
+
+# ===== 构建产物 / 编译输出（均可由脚本重新生成，不入库）=====
+unpackage/
+dist/
+python-service/build/
+python-service/dist/
+desktop/dist-installer/
+desktop/resources/python/
+# electron-builder 安装包与块映射、二进制安装包
+*.blockmap
+*.exe
+*.msi
+*.7z
+
+# ===== 本地环境与密钥（严禁提交真实 Key）=====
+.env
+.env.local
+.env.*.local
+*.local.json
+# uniCloud 本地配置（含真实 Key / 密钥）；config.example.json 模板保留入库
+uniCloud-alipay/cloudfunctions/*/config.local.json
+uniCloud-alipay/cloudfunctions/common/mr-common/config.json
+uniCloud-aliyun/cloudfunctions/*/config.local.json
+uniCloud-aliyun/cloudfunctions/common/mr-common/config.json
+python-service/.env
+
+# ===== 系统 / 编辑器 / HBuilderX =====
+.DS_Store
+Thumbs.db
+.hbuilderx/
+.idea/
+.vscode/

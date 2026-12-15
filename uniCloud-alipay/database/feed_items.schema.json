@@ -1,0 +1,35 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "source", "external_id", "title"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": { "bsonType": "string", "description": "资讯条目ID" },
+    "user_id": { "bsonType": "string", "description": "所属用户ID（按账号隔离，同一篇文献不同用户各自一份）" },
+    "source": { "bsonType": "string", "description": "来源：pubmed=PubMed / arxiv=arXiv 预印本" },
+    "external_id": { "bsonType": "string", "description": "外部唯一标识：PMID 或 arXiv 文章ID（用于去重）" },
+    "title": { "bsonType": "string", "description": "文献标题" },
+    "authors": { "bsonType": "array", "items": { "bsonType": "string" }, "description": "作者列表" },
+    "journal": { "bsonType": "string", "description": "期刊 / 来源（arXiv 为预印本平台）" },
+    "published_at": { "bsonType": "long", "description": "发表/提交时间戳（用于近 7/30 天过滤与排序）" },
+    "published_date": { "bsonType": "string", "description": "发表日期显示文本 YYYY-MM-DD 或 YYYY-MM" },
+    "doi": { "bsonType": "string", "description": "DOI（如有）" },
+    "url": { "bsonType": "string", "description": "原文链接" },
+    "abstract": { "bsonType": "string", "description": "摘要（PubMed/arXiv 公开摘要）" },
+    "matched_keywords": { "bsonType": "array", "items": { "bsonType": "string" }, "description": "命中的用户关注词（原始词）" },
+    "relevance_score": { "bsonType": "double", "description": "相关性评分（抓取时按命中词位置+医学语境计算，用于“相关优先”排序）", "defaultValue": 0 },
+    "window_days": { "bsonType": "int", "description": "本次抓取使用的时间窗口（天）" },
+    "read": { "bsonType": "bool", "description": "是否已读", "defaultValue": false },
+    "favorite": { "bsonType": "bool", "description": "是否收藏", "defaultValue": false },
+    "imported_literature_id": { "bsonType": "string", "description": "加入文献库后生成的 literature._id（空表示未导入）" },
+    "ai_interpretation": { "bsonType": "string", "description": "按需生成的单篇 AI 解读（使用用户自己的 Key）" },
+    "ai_interpreted_at": { "bsonType": "long", "description": "AI 解读生成时间" },
+    "fetched_at": { "bsonType": "long", "description": "最近一次抓取到该条目的时间" },
+    "created_at": { "bsonType": "long", "description": "首次入库时间" },
+    "updated_at": { "bsonType": "long", "description": "更新时间" }
+  }
+}

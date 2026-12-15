@@ -1,0 +1,21 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "action"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": { "bsonType": "string", "description": "日志ID" },
+    "user_id": { "bsonType": "string", "description": "操作人ID" },
+    "action": { "bsonType": "string", "description": "动作：login/upload/parse/analyze/export/delete 等" },
+    "target_type": { "bsonType": "string", "description": "操作对象类型" },
+    "target_id": { "bsonType": "string", "description": "操作对象ID" },
+    "detail": { "bsonType": "object", "description": "附加信息（脱敏后）" },
+    "ip": { "bsonType": "string", "description": "客户端 IP" },
+    "user_agent": { "bsonType": "string", "description": "客户端 UA" },
+    "created_at": { "bsonType": "long" }
+  }
+}

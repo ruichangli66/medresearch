@@ -1,0 +1,57 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "name"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": { "bsonType": "string", "description": "数据集ID" },
+    "user_id": { "bsonType": "string", "description": "所属用户ID" },
+    "name": { "bsonType": "string", "description": "数据集名称" },
+    "file_id": { "bsonType": "string", "description": "原始文件云存储 fileID" },
+    "file_name": { "bsonType": "string", "description": "原始文件名" },
+    "file_size": { "bsonType": "long", "description": "文件大小（字节）" },
+    "file_type": { "bsonType": "string", "description": "csv/xlsx/xls" },
+    "row_count": { "bsonType": "int", "description": "数据行数（不含表头）" },
+    "column_count": { "bsonType": "int", "description": "列数" },
+    "columns": {
+      "bsonType": "array",
+      "description": "字段画像",
+      "items": {
+        "bsonType": "object",
+        "properties": {
+          "name": { "bsonType": "string" },
+          "type": { "bsonType": "string", "description": "numeric/categorical/boolean/datetime" },
+          "missing_count": { "bsonType": "int" },
+          "missing_rate": { "bsonType": "double" },
+          "unique_count": { "bsonType": "int" },
+          "top_values": { "bsonType": "array", "items": { "bsonType": "object" } },
+          "mean": { "bsonType": "double" },
+          "std": { "bsonType": "double" },
+          "min": { "bsonType": "double" },
+          "max": { "bsonType": "double" },
+          "median": { "bsonType": "double" }
+        }
+      }
+    },
+    "quality_report": {
+      "bsonType": "object",
+      "description": "数据质量报告：评分、问题清单、检查项",
+      "properties": {
+        "score": { "bsonType": "int", "description": "0-100 质量分" },
+        "issues": { "bsonType": "array", "items": { "bsonType": "object" } },
+        "checks": { "bsonType": "object" }
+      }
+    },
+    "preview": { "bsonType": "array", "description": "前若干行预览", "items": { "bsonType": "object" } },
+    "data_file_id": { "bsonType": "string", "description": "解析后 JSON 云存储 fileID（供统计引擎读取）" },
+    "status": { "bsonType": "string", "description": "pending/processing/completed/failed", "defaultValue": "pending" },
+    "error_message": { "bsonType": "string" },
+    "source": { "bsonType": "string", "description": "upload/manual" },
+    "created_at": { "bsonType": "long" },
+    "updated_at": { "bsonType": "long" }
+  }
+}
