@@ -117,7 +117,7 @@
 					<mr-icon name="alert" :size="16" color="#d9932b" />
 					<text class="ai-error-text">{{ aiError }}</text>
 				</view>
-				<view v-else-if="aiText" class="ai-body">{{ aiText }}</view>
+				<mr-markdown v-else-if="aiText" class="ai-body" :content="aiText" />
 				<text v-else class="ai-hint">AI 仅基于上方真实扫描结果解读，不会编造数字；相关不等于因果，自动扫描为探索性分析。</text>
 			</view>
 
@@ -323,7 +323,7 @@ onLoad(async (options) => {
 .ai-loading { display: flex; align-items: center; gap: 14rpx; margin-top: 20rpx; font-size: 23rpx; color: #5a706a; }
 .ai-error { display: flex; align-items: flex-start; margin-top: 16rpx; }
 .ai-error-text { flex: 1; font-size: 23rpx; color: #9a7b35; line-height: 1.7; margin-left: 10rpx; }
-.ai-body { margin-top: 18rpx; font-size: 25rpx; color: #3a4d49; line-height: 1.95; white-space: pre-wrap; }
+.ai-body { margin-top: 18rpx; font-size: 25rpx; color: #3a4d49; }
 .ai-hint { display: block; margin-top: 16rpx; font-size: 21rpx; color: #a7b5b1; line-height: 1.7; }
 .disclaimer { font-size: 20rpx; color: #a7b5b1; line-height: 1.7; padding: 4rpx 12rpx 20rpx; }
 </style>

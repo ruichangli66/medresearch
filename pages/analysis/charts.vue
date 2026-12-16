@@ -90,7 +90,7 @@ import { onLoad } from '@dcloudio/uni-app'
 import { datasetApi } from '@/api/dataset'
 import { pythonApi } from '@/api/python'
 
-const CHART_TYPES = [
+const chartTypes = [
 	{
 		key: 'histogram', label: '分布直方图', icon: 'chart',
 		hint: '展示单个数值变量的频数分布，辅助判断正态性与偏态。',
@@ -144,7 +144,7 @@ const pythonOnline = ref(false)
 let cloudId = ''
 let pyId = ''
 
-const currentType = computed(() => CHART_TYPES.find((t) => t.key === chartType.value) || CHART_TYPES[0])
+const currentType = computed(() => chartTypes.find((t) => t.key === chartType.value) || chartTypes[0])
 const currentSlots = computed(() => currentType.value.slots)
 const pythonUsable = computed(() => pythonOnline.value && !!pyId)
 

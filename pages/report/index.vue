@@ -90,7 +90,7 @@
 				</view>
 				<scroll-view scroll-y class="rp-modal-body">
 					<rich-text v-if="current.content_html" class="rp-rich" :nodes="current.content_html" />
-					<text v-else class="rp-markdown">{{ current.content_markdown || '报告内容为空。' }}</text>
+					<mr-markdown v-else class="rp-markdown" :content="current.content_markdown || '报告内容为空。'" />
 				</scroll-view>
 				<view class="rp-modal-foot">
 					<view class="mr-btn mr-btn-outline flex-btn" @click="download(current)"><mr-icon name="download" :size="16" color="#1d9c8c" /><text style="margin-left:6rpx">下载 Markdown</text></view>
@@ -323,7 +323,7 @@ onBeforeUnmount(stopPoll)
 .rp-modal-close { width: 56rpx; height: 56rpx; display: flex; align-items: center; justify-content: center; }
 .rp-modal-body { flex: 1; min-height: 0; padding: 28rpx 30rpx; }
 .rp-rich { font-size: 26rpx; color: #2c3e3a; line-height: 1.9; }
-.rp-markdown { font-size: 25rpx; color: #2c3e3a; line-height: 1.9; white-space: pre-wrap; }
+.rp-markdown { font-size: 25rpx; color: #2c3e3a; line-height: 1.9; }
 .rp-modal-foot { display: flex; gap: 16rpx; padding: 20rpx 30rpx calc(20rpx + env(safe-area-inset-bottom)); border-top: 1rpx solid #eef3f2; flex-shrink: 0; }
 .flex-btn { flex: 1; }
 </style>

@@ -217,7 +217,7 @@
 							<view class="mr-spinner" style="width:28rpx;height:28rpx;border-width:3rpx" />
 							<text>正在用你自己的 DeepSeek Key 解读…</text>
 						</view>
-						<text v-else-if="detail.ai_interpretation" class="ai-content">{{ detail.ai_interpretation }}</text>
+						<mr-markdown v-else-if="detail.ai_interpretation" class="ai-content" :content="detail.ai_interpretation" />
 						<view v-else class="ai-empty">
 							<text>点击「生成解读」，AI 将基于题录与摘要给出核心结论、方法、发现与相关性（约 30 秒，消耗你自己的 API 额度）。</text>
 						</view>
@@ -1093,10 +1093,6 @@ onReachBottom(() => loadMore())
 	padding: 20rpx 0;
 }
 .ai-content {
-	font-size: 24rpx;
-	color: #33443f;
-	line-height: 1.85;
-	white-space: pre-wrap;
 	background: #f7fbfa;
 	border: 1rpx solid #e4eeeb;
 	border-radius: 14rpx;

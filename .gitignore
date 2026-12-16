@@ -42,3 +42,6 @@ Thumbs.db
 .hbuilderx/
 .idea/
 .vscode/
+
+# ===== 内部进度/排障档案（含个人邮箱、本机路径、空间ID等，仅留本地，不推公开老师仓）=====
+docs/进度-*.md

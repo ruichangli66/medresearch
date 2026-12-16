@@ -62,7 +62,7 @@
 				<mr-icon name="sparkles" :size="19" color="#1d9c8c" />
 				<text class="ai-title">AI 综合对比评述</text>
 			</view>
-			<text class="ai-text">{{ commentary }}</text>
+			<mr-markdown class="ai-text" :content="commentary" />
 			<text v-if="aiModel" class="ai-model">模型：{{ aiModel }}</text>
 		</view>
 
@@ -187,7 +187,7 @@ onLoad(async () => {
 .ai-card { background: linear-gradient(135deg, #f4fbf9, #eef7f4); border-color: #cfe9e2; }
 .ai-head { display: flex; align-items: center; margin-bottom: 14rpx; }
 .ai-title { font-size: 28rpx; font-weight: 700; color: #147a6e; margin-left: 10rpx; }
-.ai-text { display: block; font-size: 25rpx; color: #2c3e3a; line-height: 1.9; white-space: pre-wrap; }
+.ai-text { display: block; font-size: 25rpx; color: #2c3e3a; }
 .ai-model { display: block; font-size: 20rpx; color: #a7b5b1; margin-top: 14rpx; text-align: right; }
 .empty-inline { font-size: 23rpx; color: #8fa09c; padding: 20rpx 0; text-align: center; }
 </style>

@@ -48,7 +48,7 @@
 				<view v-for="(m, i) in messages" :key="i" class="msg-row" :class="m.role === 'user' ? 'is-user' : 'is-ai'">
 					<view v-if="m.role === 'assistant'" class="msg-avatar"><mr-icon name="sparkles" :size="18" color="#fff" /></view>
 					<view class="msg-bubble" :class="m.role === 'user' ? 'bubble-user' : 'bubble-ai'">
-						<text class="msg-text">{{ m.content }}</text>
+						<mr-markdown class="msg-text" :content="m.content" :theme="m.role === 'user' ? 'dark' : 'light'" />
 					</view>
 				</view>
 

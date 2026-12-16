@@ -37,11 +37,15 @@ if (fs.existsSync(hxProjectsDir)) {
     const uniCloud = cfg && cfg.uniCloud
     if (!uniCloud) continue
     // 结构：uniCloud[账号邮箱].alipay.spaces[]，selected 为当前选中空间
+    // 多空间时可用环境变量 SPACE_ID 显式指定（如 medresearch-w=env-00jy77dhx63j），避免误选旧空间
+    const wantSpaceId = (process.env.SPACE_ID || '').trim()
     for (const account of Object.keys(uniCloud)) {
       const alipay = uniCloud[account] && uniCloud[account].alipay
       if (!alipay || !Array.isArray(alipay.spaces) || !alipay.spaces.length) continue
       const selected = alipay.selected
-      const found = alipay.spaces.find((s) => s.spaceid === selected) || alipay.spaces[0]
+      const found = (wantSpaceId
+        ? alipay.spaces.find((s) => s.spaceid === wantSpaceId)
+        : alipay.spaces.find((s) => s.spaceid === selected)) || alipay.spaces[0]
       if (found && found.spaceid && found.spaceAppId && found.accessKey && found.secretKey) {
         space = found
         break

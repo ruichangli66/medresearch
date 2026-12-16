@@ -236,7 +236,7 @@
 					</view>
 				</view>
 				<view v-else class="ai-content">
-					<text class="ai-text">{{ explainText }}</text>
+					<mr-markdown class="ai-text" :content="explainText" />
 				</view>
 			</view>
 		</view>
@@ -723,7 +723,7 @@ onLoad(async (options) => {
 .ai-empty text { display: block; font-size: 23rpx; color: #5a706a; line-height: 1.7; }
 .ai-btn { margin-top: 18rpx; }
 .ai-btn.is-disabled { opacity: .5; }
-.ai-text { display: block; font-size: 25rpx; color: #2c3e3a; line-height: 1.9; white-space: pre-wrap; }
+.ai-text { display: block; font-size: 25rpx; color: #2c3e3a; }
 .empty-inline { font-size: 24rpx; color: #8fa09c; padding: 10rpx 0; }
 .table-scroll { width: 100%; margin-top: 12rpx; }
 .data-table { display: inline-block; min-width: 100%; border: 1rpx solid #e4eeeb; border-radius: 12rpx; overflow: hidden; }
